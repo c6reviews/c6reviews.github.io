@@ -35,8 +35,22 @@ function toggleKofi() {
 	}
 }
 
+function holidayHeaderImage() {
+	const container = document.querySelector('.pageTitleImage');
+	const img = container?.querySelector('img[src="/images/main-header.webp"]');
+
+	if (img) {
+		img.src = '/images/main-header-holiday.webp';
+	}
+}
 
 document.addEventListener("DOMContentLoaded", () => {
+	
+	// Get today's date and format as needed
+	var today = new Date();
+	var monthAndDate = today.toLocaleDateString("en-US", {month: 'long', day: 'numeric'});
+	year = today.toLocaleDateString("en-US", {year: 'numeric'});
+	
 	document.querySelectorAll(".spoilerContent").forEach(spoiler => {
 		spoiler.setAttribute("aria-hidden", "true");
 
@@ -44,4 +58,9 @@ document.addEventListener("DOMContentLoaded", () => {
 			element.setAttribute("tabindex", "-1");
 		});
 	});
+	
+	if (monthAndDate.startsWith("December")) {
+		holidayHeaderImage();
+	}
+	
 });

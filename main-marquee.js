@@ -19,10 +19,6 @@ document.addEventListener('DOMContentLoaded', function() {
 	// Pages that appear later in this list appear sooner in the marquee (unless it doesn't follow the template)
 	
 	
-	if (year == '2026' && monthAndDate != 'September 8') {
-		track.innerHTML += marqueePage_60thYear;
-	}
-	
 	if (monthAndDate.includes("October")) {
 		track.innerHTML = marqueePage_SpookyOctober + track.innerHTML;
 	}
@@ -89,11 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			track.innerHTML = marqueePage_LOWPremieres + track.innerHTML;
 			break;
 		case "September 8":
-			if (year == '2026') {
-				track.innerHTML = marqueePage_STARTREK60TH + track.innerHTML;
-			} else {
-				track.innerHTML = marqueePage_StarTrekDay + track.innerHTML;
-			}
+			track.innerHTML = marqueePage_StarTrekDay + track.innerHTML;
 			break;
 		case "August 24":
 			track.innerHTML = marqueePage_DISPremieres + track.innerHTML;
@@ -196,21 +188,7 @@ function pauseMarquee(ele) {
 //	SPECIAL PAGES
 // **************************************************************************************************
 
-var marqueePage_60thYear = `
-	<div class="marquee-page">
-		<img class="marqueeImg" src="images/main-header60.webp">
-		<div class="marqueeTitle">2026 is Star Trek's 60th Anniversary year!</div>
-		<div class="marqueeSubtitle"></div>
-		<div class="marqueeContent"><em>Star Trek</em> is celebrating it's 60th Anniversary all year long, in honor of September 8, 1966, when the first episode of <em>Star&nbsp;Trek:&nbsp;The&nbsp;Original&nbsp;Series</em> aired, bringing <em>Trek</em> to the world for the very first time!</div>
-	</div>`
 
-var marqueePage_STARTREK60TH = `
-	<div class="marquee-page">
-		<img class="marqueeImg" src="images/main-header60.webp">
-		<div class="marqueeTitle">STAR TREK 60<SUP style="font-size:20px">TH</SUP> ANNIVERSARY!</div>
-		<div class="marqueeSubtitle">September 8, 2026</div>
-		<div class="marqueeContent">60 years ago today, the first episode of the Original Series aired on television, bringing <em>Star Trek</em> to the world for the very first time!</div>
-	</div>`
 
 // **************************************************************************************************
 //	SEASONAL PAGES
