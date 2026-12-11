@@ -9,6 +9,8 @@
 /* ---------------------------------- HEADER/FOOTER SEASON NAV ---------------------------------- */
 .seasonNav {
 	text-align: center;
+	font-weight: bold;
+	font-size: 1.17rem;
 	margin: auto;
 	margin-bottom: 20px;
 	background-color: #181818EE;

@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DM44X85QLJ"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('consent', 'default', {
+		'ad_user_data': 'denied',
+		'ad_personalization': 'denied',
+		'ad_storage': 'denied',
+		'analytics_storage': 'denied',
+		'wait_for_update': 500,
+	});
+	var host = window.location.hostname;
+	if (host !== "localhost" && host !== "127.0.0.1" && host !== "10.13.83.9" && host !== "") {
+		gtag('js', new Date());
+		gtag('config', 'G-DM44X85QLJ');
+	}
+</script>
+
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<meta name="darkreader-lock" content="47">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="/main.css?v=1.7">
+<link rel="stylesheet" href="dis.css?v=1.7">
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+<meta property="og:title" content="DIS Episode Guides | C6Reviews">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://c6reviews.com/dis/images/ogimage.webp">
+<meta property="og:url" content="https://c6reviews.com/dis/">
+<meta property="og:description" content="Episode reviews and guides for Star Trek: Discovery.">
+
+<script src="dis.js"></script>
+<script src="/cookies.js"></script>
+<title>C6 | Discovery</title>
+</head>
+
+<body>
+
+<div id='kofiframediv'><iframe id="kofiframe" src='/loader.html' title="kofi frame"></iframe><span id="koficlose" onclick="document.getElementById('kofiframediv').style.height='0px';document.getElementById('kofiframediv').style.border='none';">&times;</span></div>
+
+	<div class="c6Left"><a href="/index.html"><img src="/images/c6reviews-vert.webp" alt="c6reviews"></a></div>
+	<div class="pageTitleImage"><img src="images/dis-header.webp" style="mask-image: linear-gradient(to right,rgba(0,0,0,.6), rgba(0,0,0,1) 10%, rgba(0,0,0,0.8) 60%, rgba(0,0,0,0))" alt="Star Trek: Discovery title header"></div>
+	<div class="pageTitleContainer">
+		<div class="pageTitle">
+			<a href="/index.html"><img src="/images/c6reviews-hor.webp" style="width:350px" alt="c6reviews"></a><br>Star Trek: Discovery
+			<span class="pageSubtitle">and Star Trek: Short Treks</span>
+		</div>
+	</div>
+	<div class="c6Right"><a href="/index.html"><img src="/images/c6.webp" alt="a smiling, pale-skinned android with C6 tattooed to his forehead"><img src="/images/c6reviews-hor-noglow.webp" style="margin-top:3px" alt="c6reviews"></a><a href="/about.html" style="margin-top:8px;">ABOUT</a><a href="/updates.html">UPDATES</a><a href="/blog/index.html">BLOG</a><a style="cursor:pointer" onclick="if(document.getElementById('kofiframe').src!='https://ko-fi.com/c6reviews/?hidefeed=true&widget=true&embed=true&preview=true'){document.getElementById('kofiframe').src='https://ko-fi.com/c6reviews/?hidefeed=true&widget=true&embed=true&preview=true'};x=getComputedStyle(document.getElementById('kofiframediv')).height;if(x=='0px'){x='700px';y='1px solid white'}else{x='0px';y='none'};document.getElementById('kofiframediv').style.height=x;document.getElementById('kofiframediv').style.border=y;">SUPPORT</a><span class="bsky"><a href="https://bsky.app/profile/c6reviews.bsky.social" target="_blank"><img src="/images/bsky.webp" style="width:20px;" alt="bluesky logo">@c6reviews.<br>bsky.social</a></span></div>
+
+
+<div onclick="scrollToTop()" id="toTopButton" title="Go to top">🔺 top</div>
+
+<div id="leftNavOpenButton" onclick="toggleNav()">🧭<br>nav</div>
+<div id="mainSidenav" class="sidenav">
+	<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+	<a href="index.html"><span style="font-size:large">←</span> DIS Episode Guide Home</a><br>
+	<a href="index.html"><img src="/images/dis-title.webp" style="width:200px;display:block;margin-left:auto;margin-right:auto;background-color:#e9d3afBB;padding:3px;" alt="dis logo"></a><br>
+	<a href="dis-episode-list.html" style="text-align:center"><em>Discovery</em> Full Episode List</a>
+	<a href="sho-episode-list.html" class="sho" style="text-align:center"><em>Short Treks</em> Full Episode List</a>
+	<div class="sidenavseasons">
+		<span>Season:</span>
+		<a href="dis-s1.html?openNav" style="font-weight:bold">DIS<br>1</a><span>•</span><a href="sho-s1.html?openNav" class="sho"  style="font-size:0.8125rem">SHO<br>1</a><span>•</span><a href="dis-s2.html?openNav" style="font-weight:bold">DIS<br>2</a><span>•</span><a href="sho-s2.html?openNav" class="sho" style="font-size:0.8125rem">SHO<br>2</a><span style="font-weight:bold">|</span><a href="dis-s3.html?openNav" style="font-weight:bold">DIS<br>3</a><span>•</span><a href="dis-s4.html?openNav" style="font-weight:bold">DIS<br>4</a><span>•</span><span class="activeSeason"><a href="dis-s5.html?openNav" style="font-weight:bold">DIS<br>5</a></span>
+	</div>
+</div>
+
+<div id="backButton" onclick="window.location = '../index.html';"><span style="font-size:large;font-weight:bold">←</span><br>Star Trek<br>home</div>
+
+<div id="mainSpoilerSwitch"><label class="switch" style="margin-left:0px;"><input type="checkbox" id="mainToggle" onclick="alwaysShowFullReview(this)" style="margin-bottom:6px;"><span class="slider round"></span><span style="font-size:12px;">Always show spoiler content</span></label></div>
+
+<div class="content">
+	<div class="seriesInfoCard">
+		<table>
+			<tr>
+				<th colspan=2 style="font-size:16px">Star Trek: Discovery</th>
+			</tr>
+			<tr>
+				<td colspan=2 style="text-align:center"><img src="images/dis-cast.webp" style="width:300px" alt="Discovery cast photo"></td>
+			</tr>
+			<tr>
+				<td><strong>Abbreviation(s):</strong></td>
+				<td>DIS, DSC (less-common)</td>
+			</tr>
+			<tr>
+				<td><strong>Episodes:</strong></td>
+				<td>65</td>
+			</tr>
+			<tr>
+				<td><strong>Air dates:</strong></td>
+				<td>Sep 24, 2017 &ndash; May 30, 2024</td>
+			</tr>
+			<tr>
+				<td style="vertical-align:top"><strong>In-universe years:</strong></td>
+				<td>2256 &ndash; 2258 (Seasons 1-2)<br>3188 &ndash; 3191 (Seasons 3-5)</td>
+			</tr>
+		</table>
+		<hr>
+		<div class="small">
+			Jump to: <br>
+			<a href="#spoilerPolicy">• <em>Discovery</em> / <em>Short Treks</em> Spoiler Policy</a><br>
+			<a href="#URAR">• Understanding Ratings &amp; Recommendations</a><br>
+		</div>
+	</div>
+	
+	
+	<table class="timelineTable seriesTimelineTable">
+		<tr>
+			<th colspan="3">Universe Timeline<span class="goToTimelineLink">&nbsp;<a href="/timeline/index.html#DIS1">Go to full timeline ➡&#xFE0E;</a></span></th>
+		</tr>
+		<tr>
+			<td style="width: 40px">2252</td>
+			<td style="width: 220px">&nbsp;</td>
+			<td style="width: 200px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2253</td>
+			<td class="episodeBox thirdGen"><a href="sho-s2.html#e01">SHO: &ldquo;Q&amp;A&rdquo; <span style="font-family:Exo,Roboto,sans-serif;font-size:12px;">(2x01)</span></a></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2254</td>
+			<td class="episodeBox firstGen"><a href="/tos/tos-s1.html#e00">TOS: &ldquo;The Cage&rdquo;</a></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2255</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2256</td>
+			<td class="seriesBox thirdGen activeBox" rowspan="3" id="DIS1">STAR TREK <br>
+			DISCOVERY (DIS) <br>
+			SEASONS 1 &amp; 2</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2257</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2258</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2259</td>
+			<td class="seriesBox thirdGen essential" rowspan="4" id="SNW"><a href="/snw/index.html">STAR TREK <br>
+			STRANGE NEW WORLDS (SNW)</a></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2260</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2261</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2262</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2263</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2264</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2265</td>
+			<td rowspan="4" class="seriesBox firstGen" style="border-bottom:1px dashed #C0C0C0;border-radius: 10px 10px 0px 0px;"><a href="/tos/index.html">STAR TREK<br>
+			THE ORIGINAL SERIES (TOS)<br>↓</a>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2266</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2267</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>2268</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="3" class="yearGap">[918 intervening years]</td>
+		</tr>
+		<tr>
+			<td>3187</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>3188</td>
+			<td class="seriesBox thirdGen activeBox" rowspan="4">STAR TREK <br>DISCOVERY (DIS) <br>SEASONS 3, 4, 5</td>
+			<td>Burnham arrives from 2258</td>
+		</tr>
+		<tr>
+			<td>3189</td>
+			<td>USS <em>Discovery</em> arrives from 2258</td>
+		</tr>
+		<tr>
+			<td>3190</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>3191</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>3192</td>
+			<td rowspan="2" class="seriesBox thirdGen"><a href="/sfa/index.html">Starfleet Academy (SFA)</a></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>3193</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>3194</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</table>
+	<div class="seriesInfoCard" style="clear:left">
+		<table>
+			<tr>
+				<th colspan=2 style="font-size:16px">Star Trek: Short Treks<br>(supplemental series)</th>
+			</tr>
+			<tr>
+				<td colspan=2 style="text-align:center"><img src="images/sho-title.webp" style="width:300px" alt="Short Treks title artwork"></td>
+			</tr>
+			<tr>
+				<td><strong>Abbreviation(s):</strong></td>
+				<td>SHO, ST</td>
+			</tr>
+			<tr>
+				<td><strong>Episodes:</strong></td>
+				<td>10</td>
+			</tr>
+			<tr>
+				<td><strong>Air dates:</strong></td>
+				<td>Oct 4, 2018 &ndash; Jan 9, 2020</td>
+			</tr>
+			<tr>
+				<td style="vertical-align:top"><strong>In-universe years:</strong></td>
+				<td>Various</td>
+			</tr>
+		</table>
+	</div>
+	
+	<hr>
+	<div class="links">
+		<div id="allGuidesTitle">All <em>Discovery</em> and <em>Short Treks</em> Guides</div>
+		<table class="seasonsTable">
+			<tr>
+				<td class="dis"><a href="dis-s1.html"><div><img alt="Discovery Badge Seasons 1-2" src="images/dis-badge-1-2.webp" width="36"><br><em>Discovery</em><br>Season 1</div></a></td>
+				<td class="sho" style="background-image:url('images/calypso.webp');"><a href="sho-s1.html"><div style="font-size:0.9rem"><span><span style="background-color:#000000AA;padding:0px 5px;"><em>Short Treks</em></span><br><span style="background-color:#000000AA;padding:0px 5px;">Season 1</span></span></div></a></td>
+				<td class="dis"><a href="dis-s2.html"><div><img alt="Discovery Badge Seasons 1-2" src="images/dis-badge-1-2.webp" width="36"><br><em>Discovery</em><br>Season 2</div></a></td>
+				<td class="sho" style="background-image:url('images/childrenofmars.webp')"><a href="sho-s2.html"><div style="font-size:0.9rem;"><span><span style="background-color:#000000BB;padding:0px 5px;"><em>Short Treks</em></span><br><span style="background-color:#000000BB;padding:0px 5px;">Season 2</span></span></div></a></td>
+				<td style="width:17px;vertical-align:middle;border:none">|</td>
+				<td class="dis"><a href="dis-s3.html"><div><img alt="Discovery Combadge Seasons 3-5" src="images/dis-combadge-3-5.webp" width="30"><br><em>Discovery</em><br>Season 3</div></a></td>
+				<td class="dis"><a href="dis-s4.html"><div><img alt="Discovery Combadge Seasons 3-5" src="images/dis-combadge-3-5.webp" width="30"><br><em>Discovery</em><br>Season 4</div></a></td>
+				<td class="dis"><a href="dis-s5.html"><div><img alt="Discovery Combadge Seasons 3-5" src="images/dis-combadge-3-5.webp" width="30"><br><em>Discovery</em><br>Season 5</div></a></td>
+			</tr>
+		</table>
+		<table class="guidesTable">
+			<tr>
+				<td class="dis"><a href="dis-episode-list.html"><div><span class="x-large">☰</span><br><em>Discovery</em><br>Full Episode List</div></a></td>
+				<td class="sho"><a href="sho-episode-list.html"><div><span class="x-large">☰</span><br><em>Short Treks</em><br>Full Episode List</div></a></td>
+			</tr>
+		</table>
+	</div>
+	<hr>
+	
+	<div class="introParagraph">
+		<p><em>Star Trek: Discovery</em> premiered in 2017 after a twelve-year gap where there were no <em>Star&nbsp;Trek</em> shows on television, and this brand-new series gave us a look into a new era of <em>Trek</em> with all-new stories and characters. It is overall the seventh TV series to premiere, and it ran for five seasons from 2017 to 2024. <em>Discovery</em> takes place in two distinct eras. The first two seasons take place in the 23rd century, several years before <em>The&nbsp;Original&nbsp;Series</em>, and these seasons aired alongside a companion show, <em>Short&nbsp;Treks</em>, which had a total of ten episodes. After that, there is a huge leap forward in time: seasons 3 through 5 take place in the 32nd century, further in the future than any <em>Trek</em> story up to this point (except for the <em>Short&nbsp;Treks</em> episode &ldquo;Calypso&rdquo;).</p>
+		
+		<p>The show was, to say the least, polarizing. Many fans were ecstatic to have <em>Trek</em> back on the small screen, including myself, and we were generally happy with the results. Others bashed the show for the direction it took and its seeming disregard for certain aspects of continuity in its first two seasons. People also criticize the show for being too introspective and &ldquo;touchy-feely&rdquo;, focusing too much on characters' personal journeys and feelings.</p>
+		
+		<p>I will let you be the judge, but here is my honest take: When I first watched the show as it was released, I dismissed the naysayers as people who just refused to allow themselves to enjoy something new if it didn't conform precisely to their narrow view of what <em>Trek</em> should be. I enjoyed this series, for the most part, and usually looked forward to more. Watching the series a second time to write these reviews, I must admit that I started to see that the critics' comments were not without merit. I still think the criticisms are overstated, as there is still a lot to enjoy here, but I have to say that my experience in coming back to watch this show again was a positive experience for Seasons 1 and 2, but once Season 3 came around, watching the rest of this show actually became more of a <em>chore</em> for me rather than something to be enjoyed.</p>
+		
+		<p>I'm not trying to make that a slight against the show; it was just my honest experience. The writers were so excited for Season 3 to take place in the far future because they no longer had to tiptoe cautiously around established canon, but I think their newfound freedom was truly their downfall. The last three seasons all follow the same formula of introducing a big mystery at the start and taking all season to finally solve it. Season 3 features such a fantastic letdown in a major story reveal, and I just don't think the show ever fully recovered after that. You can read more about my overall thoughts in my full series review at the end of the Season 5 page.</p>
+		
+		
+	</div>
+	
+	<div class="finalVerdict" style="clear:both">Final Verdict: 4 out of 10<br><span class="tagline">They should have stayed in the 23rd century</span></div>
+	
+	<div class="scoringPhilosophy">
+		<p style="font-size:1.25rem;font-weight:bold;text-align:center"><em>DIS</em> &amp; <em>SHO</em> Episode Scoring Philosophy</p>
+		<ul>
+			<li>The scores I award to <em>DIS</em> &amp; <em>SHO</em> episodes are based on <span style="text-decoration:underline">only two full watch-throughs of the series</span>. I don't have every nuance of this series committed to memory like I do with the '90s shows, and I may have had rose-colored glasses on the first time I watched because <span style="text-decoration:underline">many of my scores dropped on the second time through</span>.</li>
+			<li>Scores are relative to the other episodes in the same series, not across the entire franchise.</li>
+			<li>For more information, scroll down to <a href="#URAR">Understanding Ratings &amp; Recommendations</a>.</li>
+		</ul>	
+	</div>
+	
+	<div class="WTWN">
+		Done with <em>Star Trek: Discovery</em>?<br><span style="font-weight:bold;font-size:x-large;color:#E47545">What to watch next:</span>
+	
+		<p><strong style="text-decoration:underline">Next shows to be released</strong><br>The next two shows were <a href="/pic/index.html"><em>Star Trek: Picard</em></a> and <a href="/low/index.html"><em>Star Trek: Lower Decks</em></a>. However, if you're going for a full-franchise watch-through, I'd recommend going back to watch <a href="/tng/index.html"><em>Star Trek: The Next Generation</em></a> first, if you haven't already. <em>Picard</em> is a direct follow-up to the characters and stories from <em>TNG</em>, and <em>Lower&nbsp;Decks</em> makes a lot of in-jokes involving <em>TNG</em>!</p> 
+		
+		<p><strong style="text-decoration:underline">Next shows chronologically</strong><br>If you want to continue the story in the 23rd century after <em>Discovery</em> jumped to the future, <a href="/snw/index.html"><em>Star Trek: Strange New Worlds</em></a> picks up just after <em>Discovery</em> left. If you want to continue the story in the 32nd century where <em>Discovery</em> arrived, <a href="/sfa/index.html"><em>Star Trek: Starfleet Academy</em></a> is next!</p>
+	</div>
+	
+	<hr id="spoilerPolicy" style="height:5px;background-color:gray;border-width:0;">
+
+	<div class="header2"><em>Discovery</em> / <em>Short Treks</em> Spoiler Policy</div>
+	
+	<ul>
+		<li>Generally speaking, you can safely read any of the episode guides without fear of spoiling any plot reveals or twists in a single episode, but don't read ahead! Episode guides might spoil something that happened in a <em>previous</em> episode!</li>
+		<li>Each episode review is a non-spoiler version by default. Spoilers can be revealed with a toggle switch on each review, or all of them can be revealed with a main switch on the left of the screen. (The switch will reset on each page load unless you have <a onClick="unsetAllCookies()" style="cursor:pointer">preferences cookies enabled</a>.)</li>
+	</ul>
+	
+	<div class="spacer"></div>
+	<hr id="URAR" style="clear:both;height:5px;background-color:gray;border-width:0;">
+
+	<div class="header2">Understanding Ratings and Recommendations</div>
+
+	<p>
+		Everyone has different tastes and opinions, and my opinions certainly aren't always popular. To help combat that, a &ldquo;final score&rdquo; on any episode is an average of my rating and a normalized IMDb rating. Though, my rating is weighted a little higher in that calculation, because this is my website, after all. In addition to the ratings, I also provide a &ldquo;Watch Recommendation&rdquo; which doesn't necessarily have anything to do with the quality of the episode. Rather, the watch recommendation is based on how important the episode is to the overall story of the entire series, whether that episode is good or bad. See below for more details.
+	</p>
+	<p>&nbsp;</p>
+	<div id="episode-scores">Episode Scores</div>
+	<table class="understanding-ratings">
+		<tr>
+			<th style="width:200px">Episode Rating</th>
+			<th>Rating Value Range</th>
+			<th style="text-align:left;padding-left:30px;">Description</th>
+		</tr>
+		<tr>
+			<td style="text-align:right">My rating</td>
+			<td style="text-align:center;">
+				<em>Discovery</em>:<br>0&ndash;10<br><br>
+				<em>Short Treks</em>:<br>1&ndash;5 stars
+			</td>
+			<td>
+				<ul>
+					<li><span style="text-decoration:underline;font-style:italic">Scores are relative to the series, not to the entire <span style="font-style:normal">Star Trek</span> franchise.</span></li>
+					<li>I'm not sure why I broke with tradition and rated <em>Discovery</em> on a 0&ndash;10 scale, but here we are.</li>
+					<li>I did use my usual 1&ndash;5 stars to rate <em>Short Treks</em>.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:right">Normalized IMDb rating</td>
+			<td style="text-align:center">
+				0&ndash;10<br><span style="font-size:small;font-style:italic;color:#888;">converted from<br>DIS: 5.3&ndash;8.2<br>SHO: 5.6&ndash;7.8</span>
+			</td>
+			<td>
+				<ul>
+					<li>IMDb ratings for <em>Discovery</em> are re-distributed on a 1-10 scale, where IMDb's low score of 5.3 becomes a 1 and the high score of 8.2 becomes a 10.</li>
+					<li>For <em>Short Treks</em>, because there is less of a spread, IMDb ratings are re-distributed on a 2-9 scale. Scores of 0, 1, and 10 are reserved for outliers (determined by a <a href="https://en.wikipedia.org/wiki/Standard_score" target="_blank">z-score</a> of | <span class="serif"><em>z</em></span> | ≥ 2.5).</li>
+					<li><em>IMDb ratings were retrieved on September 20, 2026.</em></li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:right">FINAL SCORE</td>
+			<td style="text-align:center">
+				0&ndash;10
+			</td>
+			<td>
+				<ul><li>My score is converted to a 0&ndash;10 scale and then averaged with the other scores. My score is given extra weight in the average, and sometimes there's other undisclosed secret sauce used to calculate the Final Score.</li></ul>
+			</td>
+		</tr>
+	</table>
+	<p>&nbsp;</p>
+	<p>&nbsp;</p>
+	<div id="additional-awards">Additional Awards</div>
+	<table class="understanding-ratings">
+		<tr>
+			<th colspan=2>Award</th>
+			<th style="text-align:left">Description</th>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large;border-bottom:0px;"><span class="award">🥇</span></td>
+			<td style="border-bottom:0px"><span class="award"><span class="large">1st place</span></span></td>
+			<td rowspan=3>
+				These are awarded to what I consider to be the best episodes in the series, but that are also representative of the series. This means that I generally won't award them to &ldquo;special&rdquo; episodes.
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large;border-bottom:0px"><span class="award">🥈</span></td>
+			<td style="border-bottom:0px"><span class="award"><span class="large">2nd place</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large"><span class="award">🥉</span></td>
+			<td><span class="award"><span class="large">3rd place</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large"><span class="award">🏅</span></td>
+			<td><span class="award"><span class="large">Special Award</span></span></td>
+			<td>
+				A Special Award is given to episodes that have something truly unique to be celebrated.
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large"><span class="award">🎖&#xFE0F;</span></td>
+			<td><span class="award"><span class="large">General Award</span></span></td>
+			<td>
+				A General Award is given to episodes that deserve something a little extra.
+			</td>
+		</tr>
+	</table>
+	<p>&nbsp;</p>
+	<div id="watch-recommendations">Watch Recommendations</div>
+	<div id="watch-recommendations-sub">Watch recommendations are mostly based on how <em>important</em> the episode is to the overall series, not necessarily whether the episode is particularly <em>good</em>.</div>
+	
+	<table class="understanding-ratings">
+		<tr>
+			<th colspan=2>Category</th>
+			<th>Description</th>
+			<th># of episodes in this series</th>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large"><span class="mustWatch">🕶&#xFE0E;</span></td>
+			<td style="font-size:large"><span class="mustWatch">MUST WATCH</span></td>
+			<td style="padding-top:12px;padding-bottom:12px;line-height:1">
+				<span style="font-weight:bold">This category includes the most important episodes of a series.</span><br><span class="small" style="font-style:italic;color:#888;">&ldquo;Must Watch&rdquo; episodes aren't always just the best, highly-rated episodes. This track includes episodes that are the most <em>important</em> for understanding the overall story arc of the series, and that may include some low-rated, &ldquo;not great&rdquo; episodes.</span>
+			</td>
+			<td style="text-align:center">
+				DIS: 20<br>SHO: 0
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large">✔&#xFE0E;+</td>
+			<td style="font-size:large">HIGHLY RECOMMENDED</td>
+			<td style="padding-top:12px;padding-bottom:12px;line-height:1">
+				<span style="font-weight:bold">&ldquo;Highly Recommended&rdquo; episodes are usually ones that are highly-rated but aren't necessarily important to the overall story arc of the entire series.</span><br><span class="small" style="font-style:italic;color:#888;">You could probably skip these without missing any important plot points, but you might be missing out on a really good episode.</span>
+			</td>
+			<td style="text-align:center">
+				DIS: 1<br>SHO: 1
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large">✔&#xFE0E;</td>
+			<td style="font-size:large">RECOMMENDED</td>
+			<td style="padding-top:12px;padding-bottom:12px;line-height:1">
+				<span style="font-weight:bold">If you're looking for even more episodes to watch, this recommended list is the place to go.</span><br><span class="small" style="font-style:italic;color:#888;">These are episodes that are usually average or above-average, and they might provide more in-depth details about characters and events, but they aren't necessarily crucial to understanding the entire series.</span>
+			</td>
+			<td style="text-align:center">
+				DIS: 17<br>SHO: 3
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large">♦&#xFE0E;</td>
+			<td style="font-size:large">OPTIONAL</td>
+			<td style="padding-top:12px;padding-bottom:12px;line-height:1">
+				&ldquo;Optional&rdquo; episodes are usually ones that wouldn't otherwise be recommended, but might have a special guest character or particular plot point that you might be interested in watching.
+			</td>
+			<td style="text-align:center">
+				DIS: 3<br>SHO: 1
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center;font-size:x-large">-</td>
+			<td style="font-size:large;width:200px;">NO RECOMMENDATION</td>
+			<td style="padding-top:12px;padding-bottom:12px;line-height:1">
+				This is the default. It doesn't mean the episode is bad, it just means that you can skip it without missing anything too important.
+			</td>
+			<td style="text-align:center">
+				DIS: 24<br>SHO: 5
+			</td>
+		</tr>
+	</table>
+	
+	<p>&nbsp;</p>
+	
+	<div class="toTopFooter"><a onClick="scrollToTop()">▲ Back to Top ▲</a></div>
+</div>
+
+<div class="pageFooter"><a href="/index.html"><img src="/images/c6reviews-hor.webp" alt="c6reviews" style="transform: translateY(-1px);"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/about.html">ABOUT</a>&nbsp;&nbsp;<a href="/updates.html">UPDATES</a>&nbsp;&nbsp;<a href="/blog/index.html">BLOG</a>&nbsp;&nbsp;<a style="cursor:pointer" onclick="if(document.getElementById('kofiframe').src!='https://ko-fi.com/c6reviews/?hidefeed=true&widget=true&embed=true&preview=true'){document.getElementById('kofiframe').src='https://ko-fi.com/c6reviews/?hidefeed=true&widget=true&embed=true&preview=true'};x=getComputedStyle(document.getElementById('kofiframediv')).height;if(x=='0px'){x='700px';y='1px solid white'}else{x='0px';y='none'};document.getElementById('kofiframediv').style.height=x;document.getElementById('kofiframediv').style.border=y;">SUPPORT</a><span class="bsky"><a href="https://bsky.app/profile/c6reviews.bsky.social" target="_blank" style="display: flex;align-items: center;"><img src="/images/bsky.webp" alt="bluesky logo">@c6reviews.bsky.social</a></span></div>
+<div class="legalCopy">This is an independent fan site and is not affiliated with or endorsed by Paramount Global. Star Trek and all related marks, logos, and characters are the property of Paramount Global.<br>
+<span style="font-style:normal"><a href="/sitemap.html">Site Map</a> • <a href="mailto:contact@c6reviews.com">Contact</a> • <a onClick="unsetAllCookies()">Reset Cookie Preferences</a></span></div>
+<div id="TTDIV"></div>
+
+<div id="bottomBorder"></div>
+</body>
+</html>

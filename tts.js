@@ -64,6 +64,7 @@ function textToSpeech(id,text) {
 				replaceAll("Jem'Hadar","Jem huh-darr").
 				replaceAll("Kaminar","Cam-in-are").
 				replaceAll("Klingon","Kling-on").
+				replaceAll("Krenim","Krenn-um").
 				replaceAll("Kwejian","Kwejohn").
 				replaceAll("Mintakan","min tokken").
 				replaceAll("Ni'Var","Nihv-are").
@@ -104,6 +105,7 @@ function textToSpeech(id,text) {
 				replaceAll("Sarek","Sare-ick").
 				replaceAll("Saru","Sah-rue").
 				replaceAll("Shinzon","Shinzahn").
+				replaceAll("Su'Kal","sue-call").
 				replaceAll("T'Kuvma","Tuh-koovma").
 				replaceAll("T'Pol","Tuh-paul").
 				replaceAll("Tuvok","Two-vock").

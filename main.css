@@ -1030,7 +1030,7 @@ body li {
 		border: 2px dotted #BB4C1C;
 		border-radius: 10px;
 		padding: 8px 30px;
-		margin: auto;
+		margin: 2rem auto;
 		text-align: center;
 	}
 	.understanding-ratings {
@@ -1552,6 +1552,10 @@ input:checked + .slider:before {
 .xx-large {
 	font-size: 2rem;
 }
+#randomReviewMyScore {
+	min-width: 75%;
+	padding-top: 2px;
+}
 #randomReviewMyScore .stars0 {
 	display: inline;
 	font-size: 1.5rem;
@@ -1593,6 +1597,10 @@ input:checked + .slider:before {
 	color: #03BE4B;
 	height: 24px;
 	padding-left: 8px;
+}
+#randomReviewMyScore .ratingNumber {
+	display: inline;
+	font-weight: bold;
 }
 #randomReviewMyScore .hollowStar {
 	color: #828282;

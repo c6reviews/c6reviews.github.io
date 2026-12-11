@@ -207,6 +207,10 @@ function displaySpoilerContent(episodeID,caller) {
 			content.style.display = "none";
 		}
 	});
+	
+	if (!caller.checked) {
+		document.getElementById("mainToggle").checked = false;
+	}
 }
 
 function alwaysShowFullReview(caller) {
@@ -261,6 +265,18 @@ function alwaysShowFullReview(caller) {
 	}
 }
 
+/* -------------------------------------------------- AUTO SCROLL TO HASH -------------------------------------------------- */
+
+function scrollToHash() {
+	const el = document.querySelector(hash);
+	if (el) {
+		el.scrollIntoView();
+	}
+
+	const url = new URL(window.location);
+	url.hash = hash;
+	history.replaceState(null, '', url);
+}
 
 /* -------------------------------------------------- ONSCROLL -------------------------------------------------- */
    
@@ -394,13 +410,15 @@ window.onload = function() {
 	
 	// Scroll to the URL hash (if there was one) after spoilers are revealed
 	if (hash) {
-		const el = document.querySelector(hash);
-		if (el) el.scrollIntoView();
-		
-		// Restore the hash to the URL
-		const url = new URL(window.location);
-		url.hash = hash;
-		history.replaceState(null, '', url);
+		if (document.visibilityState === "visible") {
+			scrollToHash();
+		} else {
+			document.addEventListener("visibilitychange", function() {
+				if (document.visibilityState === "visible") {
+					scrollToHash();
+				}
+			}, { once: true });
+		}
 	}
 
 	var bottomBorder = document.getElementById('bottomBorder');

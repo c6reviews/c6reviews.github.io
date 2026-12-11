@@ -29,11 +29,18 @@ const reviews = [
 	'low/low-s2.html#e01','low/low-s2.html#e02','low/low-s2.html#e03','low/low-s2.html#e04','low/low-s2.html#e05','low/low-s2.html#e06','low/low-s2.html#e07','low/low-s2.html#e08','low/low-s2.html#e09','low/low-s2.html#e10',
 	'low/low-s3.html#e01','low/low-s3.html#e02','low/low-s3.html#e03','low/low-s3.html#e04','low/low-s3.html#e05','low/low-s3.html#e06','low/low-s3.html#e07','low/low-s3.html#e08','low/low-s3.html#e09','low/low-s3.html#e10',
 	'low/low-s4.html#e01','low/low-s4.html#e02','low/low-s4.html#e03','low/low-s4.html#e04','low/low-s4.html#e05','low/low-s4.html#e06','low/low-s4.html#e07','low/low-s4.html#e08','low/low-s4.html#e09','low/low-s4.html#e10',
-	'low/low-s5.html#e01','low/low-s5.html#e02','low/low-s5.html#e03','low/low-s5.html#e04','low/low-s5.html#e05','low/low-s5.html#e06','low/low-s5.html#e07','low/low-s5.html#e08','low/low-s5.html#e09','low/low-s5.html#e10'
+	'low/low-s5.html#e01','low/low-s5.html#e02','low/low-s5.html#e03','low/low-s5.html#e04','low/low-s5.html#e05','low/low-s5.html#e06','low/low-s5.html#e07','low/low-s5.html#e08','low/low-s5.html#e09','low/low-s5.html#e10',
+	'dis/dis-s1.html#e01','dis/dis-s1.html#e02','dis/dis-s1.html#e03','dis/dis-s1.html#e04','dis/dis-s1.html#e05','dis/dis-s1.html#e06','dis/dis-s1.html#e07','dis/dis-s1.html#e08','dis/dis-s1.html#e09','dis/dis-s1.html#e10','dis/dis-s1.html#e11','dis/dis-s1.html#e12','dis/dis-s1.html#e13','dis/dis-s1.html#e14','dis/dis-s1.html#e15',
+	'dis/dis-s2.html#e01','dis/dis-s2.html#e02','dis/dis-s2.html#e03','dis/dis-s2.html#e04','dis/dis-s2.html#e05','dis/dis-s2.html#e06','dis/dis-s2.html#e07','dis/dis-s2.html#e08','dis/dis-s2.html#e09','dis/dis-s2.html#e10','dis/dis-s2.html#e11','dis/dis-s2.html#e12','dis/dis-s2.html#e13','dis/dis-s2.html#e14',
+	'dis/dis-s3.html#e01','dis/dis-s3.html#e02','dis/dis-s3.html#e03','dis/dis-s3.html#e04','dis/dis-s3.html#e05','dis/dis-s3.html#e06','dis/dis-s3.html#e07','dis/dis-s3.html#e08','dis/dis-s3.html#e09','dis/dis-s3.html#e10','dis/dis-s3.html#e11','dis/dis-s3.html#e12','dis/dis-s3.html#e13',
+	'dis/dis-s4.html#e01','dis/dis-s4.html#e02','dis/dis-s4.html#e03','dis/dis-s4.html#e04','dis/dis-s4.html#e05','dis/dis-s4.html#e06','dis/dis-s4.html#e07','dis/dis-s4.html#e08','dis/dis-s4.html#e09','dis/dis-s4.html#e10','dis/dis-s4.html#e11','dis/dis-s4.html#e12','dis/dis-s4.html#e13',
+	'dis/dis-s5.html#e01','dis/dis-s5.html#e02','dis/dis-s5.html#e03','dis/dis-s5.html#e04','dis/dis-s5.html#e05','dis/dis-s5.html#e06','dis/dis-s5.html#e07','dis/dis-s5.html#e08','dis/dis-s5.html#e09','dis/dis-s5.html#e10',
+	'dis/sho-s1.html#e01','dis/sho-s1.html#e02','dis/sho-s1.html#e03','dis/sho-s1.html#e04',
+	'dis/sho-s2.html#e01','dis/sho-s2.html#e02','dis/sho-s2.html#e03','dis/sho-s2.html#e04','dis/sho-s2.html#e05','dis/sho-s2.html#e06'
 ];
 // PIC 3x10 HAS BEEN OMITTED FROM THE ABOVE LIST BECAUSE THE EPISODE PHOTO IS A MAJOR SPOILER
 
-//const reviews = ['pic/pic-s3.html#e04'];   //<------ FOR TESTING
+// const reviews = ['dis/dis-s5.html#e10'];   //<------ FOR TESTING
 
 var reviewPool = [...reviews];
 
@@ -50,13 +57,15 @@ async function getReviewElement(url, elementId) {
 		
 		if (!url.startsWith('http')){
 			var subFolder = url.substring(0,(url.indexOf('/')));
+			var page = url.substring((url.lastIndexOf('/')+1),url.length);
 		} else {
 			var temp = url.substring(22,url.length);
 			var subFolder = temp.substring(0,(temp.indexOf('/')));
+			var page = temp.substring((temp.indexOf('/')+1),temp.length);
 		}
 		
 		if (subFolder != 'films') {
-			var series = subFolder.toUpperCase();
+			var series = page.substring(0,3).toUpperCase();
 		}
 		
 		const reviewURL = url + "#" + elementId;
@@ -69,8 +78,12 @@ async function getReviewElement(url, elementId) {
 		var title = element.querySelector('.titleBox').innerHTML;
 		if (title.includes('Disambiguation')||title.includes('TTScontrols')) {title = title.substring(0,(title.indexOf('<')))}
 		
-				
-		const myScore = element.querySelector('[class^="stars"]').outerHTML;
+		let myScore;
+		if (series == "DIS") {
+			myScore = element.querySelector('.ratingNumber').outerHTML;
+		} else {			
+			myScore = element.querySelector('[class^="stars"]').outerHTML;
+		}
 		
 		var rmIcon = "";
 		var rmText = "";
@@ -90,7 +103,44 @@ async function getReviewElement(url, elementId) {
         return null;
     }
 }
-
+function getScoreColor(score) {
+	switch (Array.from(score)[0]) {
+				case "0":
+					return '#F8393B';
+					break;
+				case "1":
+					if (Array.from(score)[1] == "0") {
+						return '#03BE4B';
+					} else {
+						return '#F95350';
+					}
+					break;
+				case "2":
+					return '#FA6D55';
+					break;
+				case "3":
+					return '#FC975A';
+					break;
+				case "4":
+					return '#FDC16F';
+					break;
+				case "5":
+					return '#FFEB74';
+					break;
+				case "6":
+					return '#C0E373';
+					break;
+				case "7":
+					return '#91DA71';
+					break;
+				case "8":
+					return '#72D06F';
+					break;
+				case "9":
+					return '#43C75D';
+					break;
+			}
+}
 
 function generateRandomReview() {
 	// Select random Review
@@ -106,64 +156,45 @@ function generateRandomReview() {
 	var selectedReview = randomReview.substring(randomReview.indexOf('#')+1,randomReview.length);
 	getReviewElement(selectedPage , selectedReview).then(([reviewURL, imageURL, imageALT, series, epNumber, title, myScore, rmIcon, rmText, score]) => {
 
-		if(series == "PRO" || series == "PIC"){
+		// ----------------------- RESIZE WIDESCREEN IMAGES TO FIT THIS BOX BETTER -----------------------
+		if(series == "PRO" || series == "PIC" || series == "DIS"){
 			document.getElementById('randomReviewImage').innerHTML = `<a href="` + reviewURL + `"><img src="` + imageURL + `" alt="` + imageALT + `" style="width:350px;margin-left:-50px;"></a>`;
 		} else {
 			document.getElementById('randomReviewImage').innerHTML = `<a href="` + reviewURL + `"><img src="` + imageURL + `" alt="` + imageALT + `"></a>`;
 		}
-		
-		document.getElementById('randomReviewEpisodeID').innerHTML = series + " " + epNumber;
-		document.getElementById('randomReviewTitle').innerHTML = "<a style='white-space:wrap;' href='" + reviewURL + "'>" + title.replace(/ \(parts i and ii\)/gi,'') + "</a>";
-		
-		document.getElementById('randomReviewMyScore').innerHTML = "MY SCORE: " + myScore.replaceAll('<td','<div').replaceAll('/td','/div').replaceAll('<span class="showAward">','<br><span class="showAward" style="font-size:medium">').replaceAll('<span class="award">','<br><span class="award" style="font-size:medium">').replaceAll('<span class="personalFavorite">','<br><span class="personalFavorite" style="color:#FF86AD">').replaceAll('<span class="penaltyFlag">','<br><span class="penaltyFlag">').replaceAll('<span class="redFlag">','<br><span class="redFlag">').replaceAll('<span class="large">','<span class="small">');
-		
-		if (randomReview == "pic/pic-s3.html#e07") {
-			document.getElementById('randomReviewMyScore').innerHTML += '<br><span class="personalFavorite" style="color:#FF86AD">♥&#xFE0E; <span class="large">Personal Favorite</span></span>';
-		}
+		// -----------------------
 		
 		
+		// SET EPISODE NUMBER
+			document.getElementById('randomReviewEpisodeID').innerHTML = series + " " + epNumber;
+			
+		// SET EPISODE TITLE
+			document.getElementById('randomReviewTitle').innerHTML = "<a style='white-space:wrap;' href='" + reviewURL + "'>" + title.replace(/ \(parts i and ii\)/gi,'') + "</a>";
+		
+		
+		// SET MY RATING
+			var scoreColor = "#D0D0D0";
+			if (series == "DIS") {
+				const doc = new DOMParser().parseFromString(myScore, 'text/html');
+				const text = doc.body.textContent.trim();
+				scoreColor = getScoreColor(text);
+			}
+
+			document.getElementById('randomReviewMyScore').innerHTML = "MY SCORE: " + myScore.replaceAll('<td','<div').replaceAll('/td','/div').replaceAll('<span class="showAward">','<br><span class="showAward" style="font-size:medium">').replaceAll('<span class="award">','<br><span class="award" style="font-size:medium">').replaceAll('<span class="personalFavorite">','<br><span class="personalFavorite" style="color:#FF86AD">').replaceAll('<span class="penaltyFlag">','<br><span class="penaltyFlag">').replaceAll('<span class="redFlag">','<br><span class="redFlag">').replaceAll('<span class="large">','<span class="small">').replaceAll('class="ratingNumber"','class="ratingNumber" style="color:' + scoreColor + '"').replace('(<span style="color:#FDC16FBF;font-weight:bold">4</span> for the season finale, <span style="color:#FC975ABF;font-weight:bold">3</span> for the series finale)','');
+		
+			// ONE EXCEPTION FOR A SPECIFIC EPISODE
+				if (randomReview == "pic/pic-s3.html#e07") {
+					document.getElementById('randomReviewMyScore').innerHTML += '<br><span class="personalFavorite" style="color:#FF86AD">♥&#xFE0E; <span class="large">Personal Favorite</span></span>';
+				}
+		// -------
+		
+		// SET REVIEW ICON
 			rmIcon = rmIcon.replace("🕶","<span style='color:#66FF66;'>🕶</span>").replace("✖","<span style='color: #FF6666'>✖</span>");
 			document.getElementById('randomReviewRecommendation').innerHTML = rmIcon + " " + rmText;
 		
 			
-		var scoreColor = "#D0D0D0";
-		switch (Array.from(score)[0]) {
-				case "0":
-					scoreColor = '#F8393B';
-					break;
-				case "1":
-					if (Array.from(score)[1] == "0") {
-						scoreColor = '#03BE4B';
-					} else {
-						scoreColor = '#F95350';
-					}
-					break;
-				case "2":
-					scoreColor = '#FA6D55';
-					break;
-				case "3":
-					scoreColor = '#FC975A';
-					break;
-				case "4":
-					scoreColor = '#FDC16F';
-					break;
-				case "5":
-					scoreColor = '#FFEB74';
-					break;
-				case "6":
-					scoreColor = '#C0E373';
-					break;
-				case "7":
-					scoreColor = '#91DA71';
-					break;
-				case "8":
-					scoreColor = '#72D06F';
-					break;
-				case "9":
-					scoreColor = '#43C75D';
-					break;
-			}
-		
+		scoreColor = "#D0D0D0";
+		scoreColor = getScoreColor(score);
 		document.getElementById('randomReviewScore').innerHTML = "FINAL SCORE: <span style='color:" + scoreColor + "'>" + score + "</span>";
 		
 	});

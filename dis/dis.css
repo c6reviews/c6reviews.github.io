@@ -1,0 +1,379 @@
+
+/*
+td {
+		border: 1px dotted #999;
+	}
+*/
+html {
+	scroll-behavior: smooth;
+}
+/* Override main.css */
+	input:checked + .slider {
+		background-color: #E47545;
+	}
+	.seriesInfoCard {
+		width: 320px;
+		& table {
+			width: 100%;
+		}
+	}
+	a.sho {
+		color: #2e9a9e;
+	}
+
+/* ------------------------------------ INDEX PAGE MISC ------------------------------------ */
+
+.header2 {		/*h2*/
+	display: block;
+	font-size: 1.5em;
+	text-align:center;
+	margin-block-start: 0.83em;
+	margin-block-end: 0.83em;
+	margin-inline-start: 0px;
+	margin-inline-end: 0px;
+	font-weight: bold;
+}
+#allGuidesTitle,#episode-scores,#additional-awards,#watch-recommendations {		/*h3*/
+	display:block;
+	font-size:1.17em;
+	text-align:center;
+	font-weight: bold;
+	text-decoration:underline;
+	margin-block-start: 1em;
+	margin-block-end: 1em;
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+}
+#watch-recommendations-sub {	/*h4*/
+	display: block;
+	font-size: 1em;
+	text-align:center;
+	margin-top: 1.33em;
+	margin-bottom: 1.33em;
+	margin-left: 0;
+	margin-right: 0;
+	font-weight: bold;
+}
+		
+/* ------------------------------------ LEFT NAVIGATION MENU ------------------------------------ */
+#leftNavOpenButton{
+	cursor: pointer;
+	position: fixed;
+	left:0;
+	top:315px;
+	text-align: center;
+	background-color: #031014DD;
+	padding: 4px;
+	border: 2px solid;
+	border-radius: 0px 12px 12px 0px;
+	overflow: hidden;
+	z-index: 100;
+	transition: 0.2s;
+	width: 40px;
+}
+#leftNavOpenButton:hover {
+	background-color: #124054; /*#555;*/
+}
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  background-color: #111111EE;
+  overflow-x: hidden;
+  padding-top: 20px; 
+  transition: 0.2s; 
+}
+.sidenav a {
+  padding: 0px 12px 0px 12px;
+  margin: 3px auto 2px auto;
+  text-decoration: none;
+  font-size: 14px;
+  display: block;
+  transition: 0.3s;
+}
+.sidenav a:hover {
+  color: #FFFFFF;
+}
+.sidenav .sidenavseasons{
+	display:flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+	margin-top: 5px;
+	margin-bottom: 20px;
+	padding-top: 3px;
+	padding-bottom: 3px;
+	line-height: 1.5;
+	text-align: center;
+	font-size: 14px;
+	margin-left: auto;
+	margin-right: auto;
+	border-top: 1px solid;
+	border-bottom: 1px solid;
+	width: max-content;
+}
+.sidenav .sidenavseasons a {
+	display: flex;
+	align-items:center;
+	jsutfy-content:center;
+	padding: 0px 4px 0px 4px;
+	line-height: 0.8;
+}
+.sidenav .sidenavseasons span {
+	display: flex;
+	align-items: center;
+}
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 10px;}
+}
+#mainSpoilerSwitch{
+	position: fixed;
+	left:0;
+	top:471px;
+	text-align: left;
+	background-color: #031014DD;
+	padding: 4px 5px 4px 3px;
+	border: 2px solid;
+	border-radius: 0px 12px 12px 0px;
+	overflow: hidden;
+	transition: 0.2s;
+	width: 40px;
+	line-height:1;
+}
+
+
+/* ---------------------------------------- SEASONS & GUIDES TABLES ---------------------------------------- */
+
+.seasonsTable,.guidesTable {
+	margin:auto;
+}
+.seasonsTable td {
+	border: 2px solid #1B8ABA88;
+	text-align:center;
+	padding:0px;
+	font-size:large;
+	font-weight:bold;
+	vertical-align:bottom;
+	width:100px;
+	height:120px;
+	&:hover {
+		border-color: #F1F1F1;
+	}
+}
+.seasonsTable .dis {
+	background-color:#44B3E311;
+}
+.seasonsTable .sho {
+	border-color:#2e9a9e;
+	border-style:dotted;
+	background-size:75px;
+	background-repeat: no-repeat;
+	background-position: center;
+	a {
+		color:#2e9a9e;
+		display:flex;
+		height:100%;
+		align-items:flex-end;
+		justify-content:center;
+	}
+	div {
+		display: flex;
+		align-items:flex-end;
+		justify-content:center;
+	}
+	a:hover {
+		color: #F1F1F1;
+	}
+}
+.guidesTable td {
+	border: 2px solid #1B8ABA88;
+	border-radius: 15px;
+	text-align:center;
+	padding:0px;
+	font-size:large;
+	font-weight:bold;
+	vertical-align:middle;
+	&:hover {
+		border-color: #F1F1F1;
+	}
+}
+.guidesTable .dis {
+	background-color:#44B3E311;
+}
+.guidesTable .sho {
+	border-color:#2e9a9e;
+	border-style: dotted;
+	a {
+		color:#2e9a9e;
+	}
+	a:hover {
+		color: #F1F1F1;
+	}
+}
+.seasonsTable div {
+	text-align:center;
+	padding:8px;
+	font-size:large;
+	font-weight:bold;
+	vertical-align:bottom;
+	height: 100%;
+}
+.guidesTable div {
+	text-align:center;
+	padding:8px;
+	font-size:large;
+	font-weight:bold;
+	vertical-align:middle;
+	height: 100%;
+}
+
+/* ---------------------------------------- STARS ---------------------------------------- */
+.stars0 {
+	font-size: x-large;
+	color: #F8393B;
+	height: 24px;
+	vertical-align: bottom;
+	padding-left: 8px;
+}
+.stars1 {
+	font-size: x-large;
+	color: #FA6453;
+	height: 24px;
+	vertical-align: bottom;
+	padding-left: 8px;
+}
+.stars2 {
+	font-size: x-large;
+	color: #FC9F5B;
+	height: 24px;
+	vertical-align: bottom;
+	padding-left: 8px;
+}
+.stars3 {
+	font-size: x-large;
+	color: #FFEB84;
+	height: 24px;
+	vertical-align: bottom;
+	padding-left: 8px;
+}
+.stars4 {
+	font-size: x-large;
+	color: #81D570;
+	height: 24px;
+	vertical-align: bottom;
+	padding-left: 8px;
+}
+.stars5 {
+	font-size: x-large;
+	color: #03BE4B;
+	height: 24px;
+	vertical-align: bottom;
+	padding-left: 8px;
+}
+.hollowStar {
+	color: #828282;
+	vertical-align: bottom;
+}
+.halfstar {
+	display: inline-block;
+	position: relative;
+	font-size:x-large;
+	height:26px;
+	overflow:hidden;
+	vertical-align:top;
+}
+.lefthalfstar{
+	position: relative;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	display: inline-block;
+	overflow: hidden;
+	white-space: nowrap;
+	width:50%;
+}
+.righthalfstar{
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: #828282;
+}
+
+/* ---------------------------------------- AWARDS AND DESIGNATIONS ---------------------------------------- */
+.personalFavorite {
+	font-size: x-large;
+	color: #FF86AD;
+	height: 24px
+}
+.award{
+	color: lightgray;
+}
+.showAward{
+	color: lightgray;
+	cursor: help;
+	font-weight: normal;
+}
+.redFlag{
+	color:red;
+	cursor: help;
+}
+.penaltyFlag{
+	color:yellow;
+	cursor: help;
+}
+.NotablyBad {
+	color: #FF6666;
+}
+.notablyBad{
+	color: #FF6666;
+}
+.bareMinimum {
+	color: #FFFF66;
+}
+.mustWatch {
+	color: #66FF66;
+}		  
+
+/* --- OTHER RATINGS --- */
+.ratingNumber,.EASratingNumber {
+	font-weight: bold;
+	padding-left: 10px;
+	padding-right: 20px;
+}
+
+
+/* ---------------------------------------- SPOILER TAGS ---------------------------------------- */
+.spoiler{
+	
+}
+.spoilerTag{
+	font-weight: bold;
+	color: orange;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.spoilerTag:hover{
+	background-color: #845600EE;
+	border-radius: 3px;
+}
+
+
+.spoilerContent{
+	display: none;
+	color: #E0C0A0;
+}
+.spoilerPlaceholder{
+	color: #E0C0A0;
+	font-style: italic;
+}
